@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>⛔ دسترسی مسدود شد</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:Tahoma,sans-serif;
+    background:#0f2027;
+    background-image:radial-gradient(circle at 50% 30%, rgba(231,76,60,.15), transparent 50%);
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    line-height:2;
+    direction:rtl;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .icon{font-size:80px;margin-bottom:15px;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.85}}
+  h1{color:#e74c3c;font-size:30px;margin-bottom:18px}
+  p{font-size:17px;opacity:.9}
+  .hint{font-size:14px;opacity:.65;margin-top:15px;max-width:400px}
+  .permanent{
+    margin-top:30px;
+    padding:12px 28px;
+    background:rgba(231,76,60,.15);
+    border:2px solid #e74c3c;
+    border-radius:12px;
+    font-size:14px;
+    color:#e74c3c;
+    font-weight:bold;
+  }
+</style>
+</head>
+<body>
+  <div class="icon">⛔</div>
+  <h1>دسترسی مسدود شد</h1>
+  <p>لطفاً ابزار توسعه‌دهنده (DevTools) را ببندید.</p>
+  <p class="hint">این صفحه به‌صورت دائمی مسدود است. برای ادامه، باید تب را ببندید و دوباره باز کنید.</p>
+  <div class="permanent">🚫 این دستگاه مسدود شده است</div>
+
+  <script>
+    // جلوگیری از برگشت با دکمه Back
+    for (let i = 0; i < 10; i++) {
+      history.pushState(null, '', location.href);
+    }
+    window.addEventListener('popstate', function(){
+      history.pushState(null, '', location.href);
+    });
+
+    // جلوگیری از کلیدهای میانبر
+    document.addEventListener('keydown', function(e){
+      const key = (e.key || '').toLowerCase();
+      if(e.key === 'F12' || e.keyCode === 123){ e.preventDefault(); return false }
+      if(e.ctrlKey && e.shiftKey && ['i','j','c','k'].includes(key)){ e.preventDefault(); return false }
+      if(e.ctrlKey && ['u','s','p','r'].includes(key)){ e.preventDefault(); return false }
+      if(e.key === 'F5' || (e.ctrlKey && key === 'r')){ e.preventDefault(); return false }
+    }, true);
+
+    // جلوگیری از راست‌کلیک
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; }, true);
+
+    // جلوگیری از drag
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); return false; });
+
+    // جلوگیری از انتخاب متن
+    document.addEventListener('selectstart', function(e){ e.preventDefault(); return false; });
+  </script>
+</body>
+</html>

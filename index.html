@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>سیستم آموزشی | واژگان انگلیسی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#080b14; --bg2:#11162b;
+    --panel:rgba(255,255,255,.04); --panel-2:rgba(255,255,255,.08);
+    --border:rgba(255,255,255,.1);
+    --text:#f1f5f9; --muted:#94a3b8;
+    --accent:#6366f1; --accent-2:#ec4899; --accent-3:#06b6d4;
+    --ok:#10b981; --bad:#ef4444;
+    --radius:22px;
+    --shadow:0 20px 50px rgba(0,0,0,.5);
+    --shadow-sm:0 10px 30px rgba(0,0,0,.3);
+    --font:'Vazirmatn',sans-serif;
+  }
+  body.light{
+    --bg:#eef2ff; --bg2:#e0e7ff;
+    --panel:rgba(255,255,255,.7); --panel-2:rgba(255,255,255,.9);
+    --border:rgba(15,23,42,.08);
+    --text:#0f172a; --muted:#475569;
+    --shadow:0 20px 50px rgba(15,23,42,.15);
+    --shadow-sm:0 10px 30px rgba(15,23,42,.08);
+  }
+  html,body{height:100%;overflow-x:hidden}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(99,102,241,.15) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(236,72,153,.15) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(6,182,212,.1) 0%, transparent 50%),
+      linear-gradient(135deg, var(--bg), var(--bg2));
+    background-attachment:fixed;
+    color:var(--text);min-height:100vh;
+    transition:background .4s,color .3s;
+  }
+
+  .bg-orbs{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4;mix-blend-mode:screen;animation:floatOrb 20s infinite ease-in-out alternate}
+  body.light .orb{mix-blend-mode:multiply;opacity:.15}
+  .orb-1{width:400px;height:400px;background:#6366f1;top:-100px;left:-100px;animation-duration:25s}
+  .orb-2{width:350px;height:350px;background:#ec4899;bottom:-50px;right:-50px;animation-duration:22s;animation-delay:-5s}
+  .orb-3{width:300px;height:300px;background:#06b6d4;top:40%;left:40%;animation-duration:28s;animation-delay:-10s}
+  @keyframes floatOrb{0%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-50px) scale(1.1)}66%{transform:translate(-30px,40px) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+
+  .hidden{display:none !important}
+  .container{background:#fff;padding:40px 35px;border-radius:15px;box-shadow:0 15px 40px rgba(0,0,0,.5);width:460px;max-width:100%;position:relative;z-index:10}
+  .container.wide{width:900px}
+  h2{text-align:center;color:#1e3c72;margin-bottom:25px;font-size:22px}
+  .input-group{margin-bottom:15px}
+  .input-group label{display:block;margin-bottom:6px;color:#444;font-size:14px}
+  .input-group input,.input-group textarea,.input-group select{width:100%;padding:12px;border:2px solid #ddd;border-radius:8px;font-size:15px;font-family:inherit}
+  .input-group input,.input-group textarea{direction:ltr;text-align:left;font-family:monospace}
+  .input-group input:focus,.input-group textarea:focus{outline:none;border-color:#2a5298}
+  .btn{width:100%;padding:12px;background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin-top:10px;transition:.3s;font-family:inherit}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,60,114,.4)}
+  .btn-green{background:linear-gradient(135deg,#11998e,#38ef7d)}
+  .btn-red{background:linear-gradient(135deg,#c0392b,#e74c3c)}
+  .btn-sm{width:auto;padding:6px 12px;font-size:12px;margin:0}
+  .btn-paste{width:auto;padding:0 14px;margin:0;font-size:18px;border-radius:8px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;cursor:pointer}
+  .input-with-btn{display:flex;gap:6px;align-items:stretch}
+  .input-with-btn input{flex:1}
+  .link{text-align:center;margin-top:15px;font-size:13px;color:#666;cursor:pointer;text-decoration:underline}
+  .msg{text-align:center;margin-top:12px;font-size:13px;min-height:18px;line-height:1.6}
+  .msg.error{color:#e74c3c}.msg.success{color:#27ae60}.msg.info{color:#2a5298}
+  .section-title{margin:20px 0 10px;color:#333;font-size:15px;border-right:3px solid #2a5298;padding-right:10px}
+  .loading{text-align:center;color:#2a5298;font-size:13px;padding:20px}
+  .warning{background:#f8d7da;border:2px solid #dc3545;padding:12px;border-radius:8px;font-size:13px;color:#721c24;line-height:1.8;margin:10px 0}
+  .note{font-size:12px;color:#888;text-align:center;margin-top:15px;line-height:1.8}
+  .security-badge{display:inline-block;background:#27ae60;color:#fff;padding:3px 8px;border-radius:5px;font-size:10px;margin:0 3px}
+
+  .creator-footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:12px 20px;background:rgba(15,32,39,.92);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-family:Tahoma,sans-serif;border-top:2px solid rgba(124,58,237,.4);z-index:9998;direction:rtl;box-shadow:0 -4px 20px rgba(0,0,0,.3)}
+  .creator-footer .label{opacity:.8;margin:0 4px}
+  .creator-footer .name{font-weight:bold;background:linear-gradient(135deg,#a78bfa,#7c3aed,#4f46e5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:15px;margin:0 4px;letter-spacing:.5px;animation:creatorGlow 2s ease-in-out infinite}
+  @keyframes creatorGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(167,139,250,.4))}50%{filter:drop-shadow(0 0 12px rgba(167,139,250,.9))}}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="container" id="loadingPage" style="margin:auto;margin-top:80px">
+  <div class="loading">⏳ در حال اتصال به سرور...</div>
+</div>
+
+<div class="container hidden" id="loginPage" style="margin:auto;margin-top:80px">
+  <h2>🔐 ورود به سیستم</h2>
+  <div class="input-group"><label>نام کاربری</label>
+    <input type="text" id="loginUsername" placeholder="Username" autocomplete="username"></div>
+  <div class="input-group"><label>رمز عبور</label>
+    <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password"></div>
+  <button class="btn" onclick="doLogin()">ورود</button>
+  <div class="msg" id="loginMsg"></div>
+  <div class="link" onclick="showPage('registerPage')">اکانت ندارم؟ ثبت‌نام با لایسنس</div>
+  <div class="note">
+    <span class="security-badge">☁️ سرور مستقل</span>
+    <span class="security-badge">🛡️ امنیت کاربران</span>
+    <span class="security-badge">🔑 امنیت پسورد ها</span>
+  </div>
+</div>
+
+<div class="container hidden" id="registerPage" style="margin:auto;margin-top:80px">
+  <h2>📝 ثبت‌نام با لایسنس</h2>
+  <div class="input-group">
+    <label>کد لایسنس</label>
+    <div class="input-with-btn">
+      <input type="text" id="regLicense" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <button type="button" class="btn-paste" onclick="pasteLicense()" title="چسباندن" id="pasteBtn">📋</button>
+    </div>
+  </div>
+  <div class="input-group"><label>نام کاربری</label><input type="text" id="regUsername" placeholder="Username"></div>
+  <div class="input-group"><label>رمز عبور</label><input type="password" id="regPassword" placeholder="Password"></div>
+  <button class="btn btn-green" onclick="doRegister()">ثبت‌نام</button>
+  <div class="msg" id="regMsg"></div>
+  <div class="link" onclick="showPage('loginPage')">بازگشت</div>
+</div>
+
+<footer class="creator-footer">
+  <span class="label">✨ طراحی و توسعه توسط</span>
+  <span class="name">ایلیا خداپناه</span>
+  <span class="label">💻</span>
+</footer>
+
+<script>
+/* ============================================================
+   🛡️ ANTI-DEBUGGER PRO v2.0 — Multi-Layer Defense
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const _defineProperty = Object.defineProperty;
+  const _getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+  const _performanceNow = performance.now.bind(performance);
+  const _DateNow = Date.now.bind(Date);
+  const _setInterval = window.setInterval.bind(window);
+  const _setTimeout = window.setTimeout.bind(window);
+  const _console = {
+    log: console.log.bind(console),
+    clear: console.clear.bind(console),
+    table: console.table.bind(console),
+    dir: console.dir.bind(console),
+    debug: console.debug.bind(console),
+    info: console.info.bind(console),
+    warn: console.warn.bind(console),
+    error: console.error.bind(console),
+    trace: console.trace.bind(console)
+  };
+  const _Function = Function;
+  const _eval = eval;
+  const _fetch = window.fetch ? window.fetch.bind(window) : null;
+
+  function isPasteMode() { return window.__PASTE_MODE__ === true; }
+  function insidePasteDialog(e) {
+    let el = e && e.target;
+    while (el) { if (el.id === 'pasteDialog') return true; el = el.parentElement; }
+    return false;
+  }
+
+  const _lockedFunctions = {};
+  function lockFunction(obj, name) {
+    try {
+      const orig = obj[name];
+      if (typeof orig !== 'function') return;
+      _lockedFunctions[name] = orig;
+      _defineProperty(obj, name, { value: orig, writable: false, configurable: false, enumerable: true });
+    } catch (e) {}
+  }
+  try {
+    _defineProperty(performance, 'now', { value: performance.now.bind(performance), writable: false, configurable: false });
+  } catch (e) {}
+
+  document.addEventListener('contextmenu', e => {
+    if (isPasteMode() || insidePasteDialog(e)) return true;
+    e.preventDefault(); return false;
+  }, true);
+
+  const BLOCKED_KEYS = new Set(['F12', 'F10', 'F11']);
+  const BLOCKED_COMBOS = [['i','j','c','k','u','s','p','e','m','h','w','f','g','o','r','l','t','a','d','b']];
+
+  document.addEventListener('keydown', e => {
+    if (isPasteMode()) return true;
+    const key = (e.key || '').toLowerCase();
+    const code = e.keyCode || e.which;
+    if (BLOCKED_KEYS.has(e.key) || code === 123 || code === 121) { e.preventDefault(); e.stopPropagation(); return false; }
+    if (e.ctrlKey && e.shiftKey && BLOCKED_COMBOS[0].includes(key)) { e.preventDefault(); e.stopPropagation(); return false; }
+    if (e.ctrlKey && ['u','s','p','f','g','o','r','l','t','a','d','b','j'].includes(key)) { e.preventDefault(); e.stopPropagation(); return false; }
+    if (e.altKey && ['f','e','v','d','m'].includes(key)) { e.preventDefault(); e.stopPropagation(); return false; }
+    return true;
+  }, true);
+
+  document.addEventListener('dragstart', e => {
+    if (isPasteMode()) return true;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea') e.preventDefault();
+  });
+  document.addEventListener('drop', e => { if (isPasteMode()) return true; e.preventDefault(); });
+  document.addEventListener('wheel', e => { if (isPasteMode()) return true; if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+
+  const state = { blocked: false, checks: 0, devtoolsOpen: false, lastScore: 0 };
+
+  function checkWindowSize() {
+    if (state.blocked) return false;
+    const w = window.outerWidth - window.innerWidth;
+    const h = window.outerHeight - window.innerHeight;
+    return (w > 160 || h > 160);
+  }
+  let hiddenDebuggerFn = null;
+  try { hiddenDebuggerFn = new _Function('debugger; return performance.now();'); } catch (e) {}
+  function checkHiddenDebugger() {
+    if (state.blocked || !hiddenDebuggerFn) return false;
+    const start = _performanceNow();
+    try { hiddenDebuggerFn(); } catch (e) {}
+    const end = _performanceNow();
+    return (end - start) > 100;
+  }
+  function checkEvalTiming() {
+    if (state.blocked) return false;
+    const start = _performanceNow();
+    try { _eval('debugger;'); } catch (e) {}
+    const end = _performanceNow();
+    return (end - start) > 80;
+  }
+  function checkStackLength() {
+    if (state.blocked) return false;
+    try { const err = new Error(); const stack = err.stack || ''; return stack.length > 3000; } catch (e) { return false; }
+  }
+  function checkToStringTrap() {
+    if (state.blocked) return false;
+    let trapped = false;
+    const trap = function () { trapped = true; return 'function () { [native code] }'; };
+    try { const obj = { toString: trap }; String(obj); } catch (e) {}
+    return trapped;
+  }
+  let consoleLogCalls = 0;
+  let consoleClearCalls = 0;
+  try {
+    _defineProperty(console, 'log', {
+      value: function () { consoleLogCalls++; if (consoleLogCalls > 100) triggerBlock('console.log flood'); return _console.log.apply(console, arguments); },
+      writable: false, configurable: false, enumerable: true
+    });
+  } catch (e) {}
+  try {
+    _defineProperty(console, 'clear', {
+      value: function () { consoleClearCalls++; if (consoleClearCalls > 200) triggerBlock('console.clear flood'); return _console.clear.apply(console, arguments); },
+      writable: false, configurable: false, enumerable: true
+    });
+  } catch (e) {}
+
+  let blurCount = 0;
+  window.addEventListener('blur', function () {
+    if (state.blocked) return;
+    blurCount++;
+    _setTimeout(function () { if (checkWindowSize()) triggerBlock('window blur + size'); }, 100);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (state.blocked) return;
+    if (document.hidden) {
+      _setTimeout(function () { if (checkWindowSize()) triggerBlock('visibility change'); }, 200);
+    }
+  });
+  let devtoolsProbe = false;
+  try { const probe = { get id() { devtoolsProbe = true; return 'probe'; } }; void probe; } catch (e) {}
+
+  function computeThreatScore() {
+    let score = 0;
+    if (checkWindowSize()) score += 30;
+    if (checkHiddenDebugger()) score += 25;
+    if (checkEvalTiming()) score += 20;
+    if (checkStackLength()) score += 15;
+    if (checkToStringTrap()) score += 10;
+    if (devtoolsProbe) score += 10;
+    return score;
+  }
+
+  let blockAttempted = false;
+  function triggerBlock(reason) {
+    if (blockAttempted) return;
+    blockAttempted = true;
+    state.blocked = true;
+    try { _console.clear(); } catch (e) {}
+    try { window.location.replace('blocked.html'); } catch (e) {}
+    _setTimeout(function () {
+      try {
+        document.open();
+        document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>⛔ مسدود</title></head><body style="background:#0f2027;color:#e74c3c;font-family:Tahoma;text-align:center;padding:50px;font-size:24px;">⛔ دسترسی مسدود شد.<br>DevTools را ببندید و صفحه را رفرش کنید.</body></html>');
+        document.close();
+      } catch (e) {}
+    }, 50);
+    _setTimeout(function () {
+      try {
+        document.body.style.display = 'none';
+        document.documentElement.innerHTML = '<body style="background:#000;color:#f00;font-size:30px;text-align:center;padding:100px;">⛔ BLOCKED</body>';
+      } catch (e) {}
+    }, 100);
+    if (_fetch) {
+      try {
+        _fetch('https://lively-cloud-9a38.server-html.workers.dev' + '/api/security-event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'antidebug_block', reason: reason, timestamp: _DateNow(), userAgent: navigator.userAgent })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+  _setInterval(function () {
+    if (state.blocked) return;
+    state.checks++;
+    if (checkWindowSize()) { triggerBlock('window size'); return; }
+    if (state.checks % 5 === 0) {
+      const score = computeThreatScore();
+      state.lastScore = score;
+      if (score >= 50) triggerBlock('threat score: ' + score);
+    }
+  }, 200);
+
+  window.addEventListener('blur', function () {
+    if (state.blocked) return;
+    _setTimeout(function () { if (checkWindowSize()) triggerBlock('blur check'); }, 150);
+  });
+
+  const _originalInputValues = new WeakMap();
+  document.addEventListener('input', function (e) { if (state.blocked) return; }, true);
+
+  try {} catch (e) {}
+
+  window.__ANTI_DEBUG_ACTIVE__ = true;
+})();
+
+/* ============================================================
+   📋 چسباندن لایسنس
+   ============================================================ */
+const IS_MOBILE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+async function pasteLicense(){
+  try{if(navigator.clipboard&&navigator.clipboard.readText){const text=await navigator.clipboard.readText();if(text&&text.trim()){document.getElementById('regLicense').value=text.trim();return}}}catch(e){}
+  try{const input=document.getElementById('regLicense');input.focus();input.select();const ok=document.execCommand('paste');if(ok&&input.value.trim())return}catch(e){}
+  showPasteDialog();
+}
+function showPasteDialog(){
+  const old=document.getElementById('pasteDialog');if(old)old.remove();
+  window.__PASTE_MODE__=true;
+  const dialog=document.createElement('div');
+  dialog.id='pasteDialog';
+  dialog.setAttribute('oncontextmenu','return true;');
+  dialog.style.cssText=`position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);z-index:100000;display:flex;justify-content:center;align-items:center;padding:20px;direction:rtl;font-family:Tahoma,sans-serif;`;
+  dialog.innerHTML=`
+    <div style="background:#fff;border-radius:15px;padding:25px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.4);">
+      <h3 style="color:#1e3c72;margin-bottom:12px;text-align:center;font-size:17px;">📋 چسباندن کد لایسنس</h3>
+      <textarea id="pasteDialogInput" placeholder="XXXX-XXXX-XXXX-XXXX" oncontextmenu="return true;"
+        style="width:100%;min-height:90px;padding:14px;border:2px solid #7c3aed;border-radius:10px;font-family:monospace;font-size:16px;direction:ltr;text-align:center;resize:vertical;background:#f9fafb;letter-spacing:1px;outline:none;"></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button onclick="confirmPasteDialog()" style="flex:1;padding:12px;background:linear-gradient(135deg,#11998e,#38ef7d);color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:bold;">✅ تأیید</button>
+        <button onclick="closePasteDialog()" style="flex:1;padding:12px;background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:bold;">✖ لغو</button>
+      </div>
+    </div>`;
+  document.body.appendChild(dialog);
+  const ta=document.getElementById('pasteDialogInput');
+  if(ta){['contextmenu','mousedown','touchstart','touchend','selectstart','longpress','pointerdown'].forEach(ev=>{ta.addEventListener(ev,e=>{e.stopPropagation()},true)});setTimeout(()=>{ta.focus();try{ta.click()}catch(e){}},150)}
+}
+function closePasteDialog(){window.__PASTE_MODE__=false;const dialog=document.getElementById('pasteDialog');if(dialog)dialog.remove()}
+function confirmPasteDialog(){const ta=document.getElementById('pasteDialogInput');if(!ta)return;const text=(ta.value||'').trim();if(!text){alert('چیزی وارد نکردی!');return}document.getElementById('regLicense').value=text;closePasteDialog()}
+document.addEventListener('DOMContentLoaded',()=>{if(IS_MOBILE){const btn=document.getElementById('pasteBtn');if(btn){btn.textContent='📝';btn.title='چسباندن دستی'}}});
+
+const API_BASE = 'https://lively-cloud-9a38.server-html.workers.dev';
+
+function setMsg(id,text,type){const el=document.getElementById(id);if(!el)return;el.textContent=text;el.className='msg '+(type||'')}
+function showPage(id){
+  ['loadingPage','loginPage','registerPage']
+    .forEach(p=>{const el=document.getElementById(p);if(el)el.classList.add('hidden')});
+  document.getElementById(id).classList.remove('hidden');
+}
+
+async function api(path, options = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  const res = await fetch(API_BASE + path, { ...options, headers });
+  return res.json();
+}
+
+async function getHWID(){
+  const parts=[navigator.userAgent,navigator.language,navigator.platform,screen.width+'x'+screen.height,screen.colorDepth,new Date().getTimezoneOffset(),navigator.hardwareConcurrency||0,navigator.deviceMemory||0];
+  try{const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');ctx.textBaseline='top';ctx.font='14px Arial';ctx.fillStyle='#f60';ctx.fillRect(125,1,62,20);ctx.fillStyle='#069';ctx.fillText('HWID-fingerprint',2,15);ctx.fillStyle='rgba(102,204,0,0.7)';ctx.fillText('HWID-fingerprint',4,17);parts.push(canvas.toDataURL().slice(-100))}catch{}
+  try{const gl=document.createElement('canvas').getContext('webgl');const dbg=gl.getExtension('WEBGL_debug_renderer_info');if(dbg){parts.push(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL));parts.push(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))}}catch{}
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(parts.join('|')));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function init(){
+  showPage('loadingPage');
+  try{
+    await api('/api/status');
+    showPage('loginPage');
+  }catch(e){
+    showPage('loginPage');
+    setMsg('loginMsg','❌ اتصال به سرور برقرار نشد. اینترنت رو چک کن.','error');
+  }
+}
+
+async function doLogin(){
+  const username=document.getElementById('loginUsername').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  if(!username||!password)return setMsg('loginMsg','همه را پر کن','error');
+  setMsg('loginMsg','در حال بررسی...','info');
+  const hwid=await getHWID();
+  try{
+    const r = await api('/api/login', { method:'POST', body: JSON.stringify({ username, password, hwid }) });
+    if(!r.ok){
+      const errors = {
+        invalid: 'نام کاربری یا رمز اشتباه',
+        hwid_locked: '❌ روی دستگاه دیگری قفل شده',
+        missing: 'همه را پر کن'
+      };
+      return setMsg('loginMsg', errors[r.error]||'❌ خطا', 'error');
+    }
+    document.getElementById('loginPassword').value='';
+    try{
+      localStorage.setItem('currentUser', username);
+      localStorage.setItem('authToken', r.token);
+      localStorage.setItem('currentUserLicense', r.license || '');
+      localStorage.setItem('currentUserHWID', hwid);
+      localStorage.setItem('currentUserLoginTime', String(Date.now()));
+      sessionStorage.setItem('justLoggedIn', '1');
+    }catch(e){}
+    setMsg('loginMsg','✅ ورود موفق! در حال انتقال به صفحه واژگان...','success');
+    setTimeout(()=>{ window.location.href = 'panel-vault.html'; }, 800);
+  }catch(e){setMsg('loginMsg','❌ خطا','error')}
+}
+
+async function doRegister(){
+  const license=document.getElementById('regLicense').value.trim();
+  const username=document.getElementById('regUsername').value.trim();
+  const password=document.getElementById('regPassword').value;
+  if(!license||!username||!password)return setMsg('regMsg','همه را پر کن','error');
+  if(username.length<3)return setMsg('regMsg','نام کاربری حداقل ۳','error');
+  if(password.length<4)return setMsg('regMsg','رمز حداقل ۴','error');
+  setMsg('regMsg','در حال ثبت‌نام...','info');
+  const hwid=await getHWID();
+  try{
+    const r = await api('/api/register', { method:'POST', body: JSON.stringify({ license, username, password, hwid }) });
+    if(!r.ok){
+      const errors = {
+        license_invalid: '❌ لایسنس نامعتبر',
+        license_used: '❌ این لایسنس قبلاً استفاده شده',
+        username_taken: '❌ نام کاربری گرفته شده',
+        username_short: 'نام کاربری حداقل ۳',
+        password_short: 'رمز حداقل ۴'
+      };
+      return setMsg('regMsg', errors[r.error]||'❌ خطا', 'error');
+    }
+    setMsg('regMsg','✅ ثبت‌نام موفق!','success');
+    setTimeout(()=>{
+      document.getElementById('loginUsername').value=username;
+      ['regLicense','regUsername','regPassword'].forEach(id=>document.getElementById(id).value='');
+      showPage('loginPage');
+      setMsg('regMsg','','');
+    },1500);
+  }catch(e){setMsg('regMsg','❌ خطا: '+e.message,'error')}
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172b">
+<title>تمرین زبان انگلیسی | نوروز</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--bg:#0b1020;--panel:#131c32;--panel2:#192641;--line:rgba(255,255,255,.1);--txt:#f5f7ff;--muted:#aab5cf;--mint:#54e0bd;--blue:#6ba8ff;--gold:#ffc96b;--pink:#ff8db4;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 12% 8%,rgba(71,130,255,.18),transparent 30%),radial-gradient(ellipse at 90% 25%,rgba(75,224,189,.12),transparent 28%),var(--bg);color:var(--txt);font-family:'Vazirmatn',sans-serif;line-height:1.9;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{width:min(1100px,calc(100% - 32px));margin:auto;position:relative}
+.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.4fr .6fr;gap:26px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-size:13px;font-weight:800;letter-spacing:.3px;background:rgba(84,224,189,.1);border:1px solid rgba(84,224,189,.22);padding:5px 13px;border-radius:99px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.35;margin:16px 0 8px;font-weight:900;letter-spacing:-1.5px}
+.grad{background:linear-gradient(100deg,#67e5c4,#75aaff 55%,#ffd27c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--muted);font-size:16px;max-width:650px;margin:0}
+.hero-art{height:220px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(107,168,255,.2),rgba(84,224,189,.08)),var(--panel);box-shadow:var(--shadow);display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:230px;height:230px}
+.hero-art:after{width:165px;height:165px}
+.sun{font-size:76px;filter:drop-shadow(0 10px 24px rgba(255,201,107,.3));z-index:1}
+.floating{position:absolute;font-family:Nunito,sans-serif;font-weight:900;color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--line);padding:5px 12px;border-radius:12px;backdrop-filter:blur(8px)}
+.f1{top:22px;right:24px}.f2{bottom:24px;left:22px}.f3{top:42px;left:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 30px}
+.stat{background:rgba(19,28,50,.82);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.stat b{font:900 23px Nunito,sans-serif;color:var(--mint)}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:38px 0 16px}
+.section-head h2{margin:0;font-size:23px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.pill{font-size:12px;color:var(--blue);border:1px solid rgba(107,168,255,.25);background:rgba(107,168,255,.09);padding:5px 12px;border-radius:99px;white-space:nowrap}
+.cards{display:grid;gap:14px}
+.card{background:linear-gradient(145deg,rgba(25,38,65,.96),rgba(17,26,46,.96));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.15);transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:rgba(84,224,189,.35);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--mint),#4ca7dc);display:grid;place-items:center;color:#071526;font:900 17px Nunito,sans-serif;flex:none}
+.question{font:800 17px Nunito,sans-serif;direction:ltr;text-align:left;flex:1;line-height:1.5}
+.answer{display:flex;align-items:center;gap:10px;background:rgba(84,224,189,.09);border:1px solid rgba(84,224,189,.2);padding:10px 14px;border-radius:13px;margin:12px 0}
+.check{width:25px;height:25px;display:grid;place-items:center;background:var(--mint);color:#082019;border-radius:50%;font-weight:900;flex:none}
+.answer strong{color:var(--mint);font:900 15px Nunito,sans-serif;direction:ltr}
+.translation{color:var(--muted);font-size:13px;margin:5px 0 8px}
+.reason{border-right:3px solid var(--gold);padding:7px 12px;background:rgba(255,201,107,.06);border-radius:8px 0 0 8px;font-size:13px;color:#e5e9f5}
+.reason b{color:var(--gold)}
+.english{font:700 14px Nunito,sans-serif;direction:ltr;text-align:left;color:#dce7ff;margin-top:5px}
+.vocab{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.word{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.word b{display:block;font:900 17px Nunito,sans-serif;color:var(--gold);direction:ltr}
+.word span{font-size:13px;color:var(--muted)}
+.quizbox{background:linear-gradient(135deg,rgba(107,168,255,.14),rgba(84,224,189,.1));border:1px solid rgba(107,168,255,.2);border-radius:24px;padding:22px;margin:40px 0}
+.quizbox h2{margin:0 0 5px}.quizbox>p{margin:0 0 18px;color:var(--muted);font-size:13px}
+.qitem{padding:16px 0;border-top:1px solid var(--line)}.qitem:first-of-type{border-top:0}
+.qtext{font:800 15px Nunito,sans-serif;direction:ltr;text-align:left;margin-bottom:10px}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-family:Vazirmatn,sans-serif;color:var(--txt);background:#202e4a;border:1px solid var(--line);border-radius:12px;padding:7px 14px;cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--blue)}.opt.selected{background:rgba(107,168,255,.2);border-color:var(--blue)}
+.feedback{font-size:12px;margin-top:8px;min-height:22px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button.primary,button.ghost{border:0;border-radius:12px;padding:10px 18px;font:700 13px Vazirmatn;cursor:pointer}
+.primary{background:linear-gradient(100deg,var(--mint),#73baff);color:#071526}.ghost{background:rgba(255,255,255,.08);color:var(--txt);border:1px solid var(--line)!important}
+.score{font-weight:800;color:var(--mint);margin-top:12px}
+footer{text-align:center;color:#77839e;font-size:12px;padding:24px 0 36px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:34px}.hero-art{height:155px}.sun{font-size:55px}.stats{gap:7px}.stat{padding:10px;gap:7px}.stat b{font-size:19px}.stat span{font-size:10px}.vocab{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}.question{font-size:15px}}
+@media print{body{background:#fff;color:#111}.hero-art,.quizbox{display:none}.card,.stat,.word{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;break-inside:avoid}.subtitle,.translation,.reason,.stat span,.word span{color:#333}.answer{background:#f1fff9}.reason{background:#fff9ed}.wrap{width:100%}}
+
+.audio-panel{background:linear-gradient(135deg,rgba(107,168,255,.16),rgba(84,224,189,.09));border:1px solid rgba(107,168,255,.28);border-radius:22px;padding:20px;margin:26px 0 34px;box-shadow:0 12px 32px rgba(0,0,0,.15)}
+.audio-panel h2{margin:0 0 5px;font-size:21px}.audio-panel p{margin:0 0 14px;color:var(--muted);font-size:13px}.audio-panel audio{display:block;width:100%;height:46px;direction:ltr}
+.audio-file-name{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-size:12px;margin-top:10px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div>
+  <span class="kicker">✦ جزوه تعاملی زبان انگلیسی · درس نوروز</span>
+  <h1>مرور مکالمه<br><span class="grad">New Year & Norooz</span></h1>
+  <p class="subtitle">پنج سؤال مهم مکالمه، پاسخ‌های صحیح، ترجمه فارسی و دلیل هر پاسخ را یک‌جا و مرتب مرور کن.</p>
+ </div>
+ <div class="hero-art" aria-label="نماد نوروز"><span class="floating f1">NOROOZ</span><span class="floating f2">NEW YEAR</span><span class="floating f3">✦ ۱۴۰۵</span><div class="sun">☀️</div></div>
+</header>
+<div class="stats">
+ <div class="stat"><b>۰۵</b><span>سؤال بررسی‌شده</span></div>
+ <div class="stat"><b>۲</b><span>درست / نادرست</span></div>
+ <div class="stat"><b>۳</b><span>سؤال چهارگزینه‌ای</span></div>
+</div>
+
+
+<section class="audio-panel" aria-label="پخش فایل صوتی آزمون">
+ <h2>🎧 فایل صوتی آزمون</h2>
+ <p>برای شنیدن مکالمه و پاسخ‌گویی به سؤالات، فایل صوتی را پخش کن.</p>
+ <audio controls preload="metadata">
+  <source src="1.mp3" type="audio/mpeg">
+  مرورگر شما از پخش فایل صوتی پشتیبانی نمی‌کند.
+ </audio>
+ <div class="audio-file-name">● فایل صوتی: 1.mp3</div>
+</section>
+
+<div class="section-head"><div><h2>پاسخ‌نامه تشریحی</h2><p>پاسخ‌های دقیق.</p></div><span class="pill">۵ پاسخ با توضیح</span></div>
+<main class="cards">
+ <article class="card">
+  <div class="card-top"><span class="num">01</span><div class="question">The family usually visits their friends during Norooz.</div></div>
+  <div class="answer"><span class="check">✓</span><strong>False — غلط</strong></div>
+  <p class="translation"><b>معنی سؤال:</b> خانواده معمولاً در نوروز به دیدن دوستانشان می‌روند.</p>
+  <div class="reason"><b>دلیل:</b> در مکالمه گفته شده آن‌ها به دیدن اقوامشان می‌روند، نه دوستانشان.
+   <div class="english">We normally visit our relatives in Norooz.</div>
+   ترجمه: ما معمولاً در نوروز به دیدن اقواممان می‌رویم.
+  </div>
+ </article>
+ <article class="card">
+  <div class="card-top"><span class="num">02</span><div class="question">The New Year meal is prepared by the grandmother.</div></div>
+  <div class="answer"><span class="check">✓</span><strong>False — غلط</strong></div>
+  <p class="translation"><b>معنی سؤال:</b> غذای سال نو توسط مادربزرگ آماده می‌شود.</p>
+  <div class="reason"><b>دلیل:</b> نسرین می‌گوید مادربزرگ غذا را درست نمی‌کند؛ مادرش آن را آماده می‌کند.
+   <div class="english">Actually, she doesn’t. My mother makes it.</div>
+   ترجمه: در واقع، او این کار را نمی‌کند. مادرم آن را درست می‌کند.
+  </div>
+ </article>
+ <article class="card">
+  <div class="card-top"><span class="num">03</span><div class="question">What do they usually receive as New Year gifts?</div></div>
+  <div class="answer"><span class="check">✓</span><strong>Money — پول (گزینه دوم)</strong></div>
+  <p class="translation"><b>معنی سؤال:</b> آن‌ها معمولاً به‌عنوان هدیه سال نو چه چیزی دریافت می‌کنند؟</p>
+  <div class="reason"><b>دلیل:</b> الهام در مکالمه می‌گوید:
+   <div class="english">We usually get money.</div>
+   ترجمه: ما معمولاً پول دریافت می‌کنیم.
+  </div>
+ </article>
+ <article class="card">
+  <div class="card-top"><span class="num">04</span><div class="question">Where does the family always go during Norooz?</div></div>
+  <div class="answer"><span class="check">✓</span><strong>Their grandparents’ houses — خانه پدربزرگ و مادربزرگ (گزینه دوم)</strong></div>
+  <p class="translation"><b>معنی سؤال:</b> خانواده در نوروز همیشه به کجا می‌روند؟</p>
+  <div class="reason"><b>دلیل:</b> نسرین می‌گوید:
+   <div class="english">We always go to my grandparents’ houses.</div>
+   ترجمه: ما همیشه به خانه پدربزرگ و مادربزرگم می‌رویم.
+  </div>
+ </article>
+ <article class="card">
+  <div class="card-top"><span class="num">05</span><div class="question">Who prepares the New Year meal?</div></div>
+  <div class="answer"><span class="check">✓</span><strong>The mother — مادر (گزینه سوم)</strong></div>
+  <p class="translation"><b>معنی سؤال:</b> چه کسی غذای سال نو را آماده می‌کند؟</p>
+  <div class="reason"><b>دلیل:</b> در مکالمه آمده:
+   <div class="english">My mother makes it.</div>
+   ترجمه: مادرم آن را درست می‌کند.
+  </div>
+ </article>
+</main>
+
+<div class="section-head"><div><h2>واژگان مهم</h2><p>کلمات کلیدی همین پنج سؤال</p></div><span class="pill">Vocabulary</span></div>
+<div class="vocab">
+ <div class="word"><b>relatives</b><span>اقوام / خویشاوندان</span></div>
+ <div class="word"><b>friends</b><span>دوستان</span></div>
+ <div class="word"><b>usually</b><span>معمولاً</span></div>
+ <div class="word"><b>receive</b><span>دریافت کردن</span></div>
+ <div class="word"><b>gifts</b><span>هدایا / هدیه‌ها</span></div>
+ <div class="word"><b>money</b><span>پول</span></div>
+ <div class="word"><b>grandparents</b><span>پدربزرگ و مادربزرگ</span></div>
+ <div class="word"><b>prepare / prepares</b><span>آماده کردن / آماده می‌کند</span></div>
+ <div class="word"><b>meal</b><span>وعده غذایی / غذا</span></div>
+</div>
+
+<section class="quizbox">
+ <h2>آزمون کوتاه برای سنجش یادگیری</h2>
+ <p>گزینه‌ها را انتخاب کن و در پایان نتیجه‌ات را ببین.</p>
+ <div id="quiz">
+  <div class="qitem" data-answer="False">
+   <div class="qtext">1. The family usually visits their friends during Norooz.</div>
+   <div class="options"><button class="opt">True</button><button class="opt">False</button></div><div class="feedback"></div>
+  </div>
+  <div class="qitem" data-answer="False">
+   <div class="qtext">2. The grandmother prepares the New Year meal.</div>
+   <div class="options"><button class="opt">True</button><button class="opt">False</button></div><div class="feedback"></div>
+  </div>
+  <div class="qitem" data-answer="Money">
+   <div class="qtext">3. What do they usually get as gifts?</div>
+   <div class="options"><button class="opt">Clothes</button><button class="opt">Money</button><button class="opt">Flowers</button></div><div class="feedback"></div>
+  </div>
+  <div class="qitem" data-answer="Their grandparents’ houses">
+   <div class="qtext">4. Where do they always go during Norooz?</div>
+   <div class="options"><button class="opt">Their friends’ houses</button><button class="opt">Their grandparents’ houses</button><button class="opt">Their neighbors’ houses</button></div><div class="feedback"></div>
+  </div>
+  <div class="qitem" data-answer="The mother">
+   <div class="qtext">5. Who prepares the New Year meal?</div>
+   <div class="options"><button class="opt">The grandmother</button><button class="opt">The father</button><button class="opt">The mother</button></div><div class="feedback"></div>
+  </div>
+ </div>
+ <div class="actions"><button class="primary" id="check">بررسی پاسخ‌ها</button><button class="ghost" id="reset">شروع دوباره</button></div>
+ <div class="score" id="score" aria-live="polite"></div>
+</section>
+<footer>ساخته‌شده برای مرور و یادگیری بهتر زبان انگلیسی ✦<br><strong style="color:#54e0bd;font-size:14px">سازنده: ایلیا خداپناه</strong></footer>
+</div>
+<script>
+(function () {
+  'use strict';
+
+
+  const _defineProperty = Object.defineProperty;
+  const _getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+  const _performanceNow = performance.now.bind(performance);
+  const _DateNow = Date.now.bind(Date);
+  const _setInterval = window.setInterval.bind(window);
+  const _setTimeout = window.setTimeout.bind(window);
+  const _console = {
+    log: console.log.bind(console),
+    clear: console.clear.bind(console),
+    table: console.table.bind(console),
+    dir: console.dir.bind(console),
+    debug: console.debug.bind(console),
+    info: console.info.bind(console),
+    warn: console.warn.bind(console),
+    error: console.error.bind(console),
+    trace: console.trace.bind(console)
+  };
+  const _Function = Function;
+  const _eval = eval;
+  const _fetch = window.fetch ? window.fetch.bind(window) : null;
+
+
+  function isPasteMode() {
+    return window.__PASTE_MODE__ === true;
+  }
+  function insidePasteDialog(e) {
+    let el = e && e.target;
+    while (el) {
+      if (el.id === 'pasteDialog') return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+
+  const _lockedFunctions = {};
+  function lockFunction(obj, name) {
+    try {
+      const orig = obj[name];
+      if (typeof orig !== 'function') return;
+      _lockedFunctions[name] = orig;
+      _defineProperty(obj, name, {
+        value: orig,
+        writable: false,
+        configurable: false,
+        enumerable: true
+      });
+    } catch (e) {}
+  }
+
+  try {
+    _defineProperty(performance, 'now', {
+      value: performance.now.bind(performance),
+      writable: false,
+      configurable: false
+    });
+  } catch (e) {}
+
+
+  document.addEventListener('contextmenu', e => {
+    if (isPasteMode() || insidePasteDialog(e)) return true;
+    e.preventDefault();
+    return false;
+  }, true);
+
+  const BLOCKED_KEYS = new Set([
+    'F12', 'F10', 'F11'
+  ]);
+  const BLOCKED_COMBOS = [
+    ['i', 'j', 'c', 'k', 'u', 's', 'p', 'e', 'm', 'h', 'w', 'f', 'g', 'o', 'r', 'l', 't', 'a', 'd', 'b'],
+  ];
+
+  document.addEventListener('keydown', e => {
+    if (isPasteMode()) return true;
+    const key = (e.key || '').toLowerCase();
+    const code = e.keyCode || e.which;
+
+
+    if (BLOCKED_KEYS.has(e.key) || code === 123 || code === 121) {
+      e.preventDefault(); e.stopPropagation(); return false;
+    }
+
+
+    if (e.ctrlKey && e.shiftKey && BLOCKED_COMBOS[0].includes(key)) {
+      e.preventDefault(); e.stopPropagation(); return false;
+    }
+
+    if (e.ctrlKey && ['u', 's', 'p', 'f', 'g', 'o', 'r', 'l', 't', 'a', 'd', 'b', 'j'].includes(key)) {
+      e.preventDefault(); e.stopPropagation(); return false;
+    }
+
+    if (e.altKey && ['f', 'e', 'v', 'd', 'm'].includes(key)) {
+      e.preventDefault(); e.stopPropagation(); return false;
+    }
+
+    return true;
+  }, true);
+
+
+  document.addEventListener('dragstart', e => {
+    if (isPasteMode()) return true;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea') e.preventDefault();
+  });
+  document.addEventListener('drop', e => {
+    if (isPasteMode()) return true;
+    e.preventDefault();
+  });
+  document.addEventListener('wheel', e => {
+    if (isPasteMode()) return true;
+    if (e.ctrlKey) e.preventDefault();
+  }, { passive: false });
+
+  const state = {
+    blocked: false,
+    checks: 0,
+    devtoolsOpen: false,
+    lastScore: 0
+  };
+
+  function checkWindowSize() {
+    if (state.blocked) return false;
+    const w = window.outerWidth - window.innerWidth;
+    const h = window.outerHeight - window.innerHeight;
+
+    return (w > 160 || h > 160);
+  }
+
+  let hiddenDebuggerFn = null;
+  try {
+    hiddenDebuggerFn = new _Function('debugger; return performance.now();');
+  } catch (e) {}
+
+  function checkHiddenDebugger() {
+    if (state.blocked || !hiddenDebuggerFn) return false;
+    const start = _performanceNow();
+    try {
+      hiddenDebuggerFn();
+    } catch (e) {}
+    const end = _performanceNow();
+
+    return (end - start) > 100;
+  }
+
+
+  function checkEvalTiming() {
+    if (state.blocked) return false;
+    const start = _performanceNow();
+    try {
+
+      _eval('debugger;');
+    } catch (e) {}
+    const end = _performanceNow();
+    return (end - start) > 80;
+  }
+
+
+  function checkStackLength() {
+    if (state.blocked) return false;
+    try {
+      const err = new Error();
+      const stack = err.stack || '';
+      return stack.length > 3000;
+    } catch (e) {
+      return false;
+    }
+  }
+
+
+  function checkToStringTrap() {
+    if (state.blocked) return false;
+    let trapped = false;
+    const trap = function () {
+      trapped = true;
+      return 'function () { [native code] }';
+    };
+
+    try {
+      const obj = { toString: trap };
+      String(obj);
+    } catch (e) {}
+    return trapped;
+  }
+
+
+  let consoleLogCalls = 0;
+  let consoleClearCalls = 0;
+
+  try {
+    _defineProperty(console, 'log', {
+      value: function () {
+        consoleLogCalls++;
+        if (consoleLogCalls > 100) {
+          triggerBlock('console.log flood');
+        }
+        return _console.log.apply(console, arguments);
+      },
+      writable: false,
+      configurable: false,
+      enumerable: true
+    });
+  } catch (e) {}
+
+  try {
+    _defineProperty(console, 'clear', {
+      value: function () {
+        consoleClearCalls++;
+        if (consoleClearCalls > 200) {
+          triggerBlock('console.clear flood');
+        }
+        return _console.clear.apply(console, arguments);
+      },
+      writable: false,
+      configurable: false,
+      enumerable: true
+    });
+  } catch (e) {}
+
+  let blurCount = 0;
+  window.addEventListener('blur', function () {
+    if (state.blocked) return;
+    blurCount++;
+    _setTimeout(function () {
+      if (checkWindowSize()) {
+        triggerBlock('window blur + size');
+      }
+    }, 100);
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (state.blocked) return;
+    if (document.hidden) {
+      _setTimeout(function () {
+        if (checkWindowSize()) triggerBlock('visibility change');
+      }, 200);
+    }
+  });
+
+
+  let devtoolsProbe = false;
+  try {
+    const probe = {
+      get id() {
+        devtoolsProbe = true;
+        return 'probe';
+      }
+    };
+
+    void probe;
+  } catch (e) {}
+
+
+  function computeThreatScore() {
+    let score = 0;
+
+    if (checkWindowSize()) score += 30;
+    if (checkHiddenDebugger()) score += 25;
+    if (checkEvalTiming()) score += 20;
+    if (checkStackLength()) score += 15;
+    if (checkToStringTrap()) score += 10;
+    if (devtoolsProbe) score += 10;
+
+    return score;
+  }
+
+
+  let blockAttempted = false;
+  function triggerBlock(reason) {
+    if (blockAttempted) return;
+    blockAttempted = true;
+    state.blocked = true;
+
+
+    try { _console.clear(); } catch (e) {}
+
+
+    try {
+      window.location.replace('blocked.html');
+    } catch (e) {}
+
+    _setTimeout(function () {
+      try {
+        document.open();
+        document.write(
+          '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+          '<title>⛔ مسدود</title></head>' +
+          '<body style="background:#0f2027;color:#e74c3c;font-family:Tahoma;' +
+          'text-align:center;padding:50px;font-size:24px;">' +
+          '⛔ دسترسی مسدود شد.<br>DevTools را ببندید و صفحه را رفرش کنید.' +
+          '</body></html>'
+        );
+        document.close();
+      } catch (e) {}
+    }, 50);
+
+
+    _setTimeout(function () {
+      try {
+        document.body.style.display = 'none';
+        document.documentElement.innerHTML =
+          '<body style="background:#000;color:#f00;font-size:30px;' +
+          'text-align:center;padding:100px;">⛔ BLOCKED</body>';
+      } catch (e) {}
+    }, 100);
+
+    if (_fetch) {
+      try {
+        _fetch(API_BASE + '/api/security-event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: 'antidebug_block',
+            reason: reason,
+            timestamp: _DateNow(),
+            userAgent: navigator.userAgent
+          })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+  }
+
+
+  _setInterval(function () {
+    if (state.blocked) return;
+    state.checks++;
+
+
+    if (checkWindowSize()) {
+      triggerBlock('window size');
+      return;
+    }
+
+
+    if (state.checks % 5 === 0) {
+      const score = computeThreatScore();
+      state.lastScore = score;
+      if (score >= 50) {
+        triggerBlock('threat score: ' + score);
+      }
+    }
+  }, 200);
+
+
+  window.addEventListener('blur', function () {
+    if (state.blocked) return;
+    _setTimeout(function () {
+      if (checkWindowSize()) triggerBlock('blur check');
+    }, 150);
+  });
+
+  const _originalInputValues = new WeakMap();
+  document.addEventListener('input', function (e) {
+
+  }, true);
+
+
+
+  try {
+
+  } catch (e) {}
+
+
+  window.__ANTI_DEBUG_ACTIVE__ = true;
+
+})();
+const items=[...document.querySelectorAll('.qitem')];
+items.forEach(item=>item.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
+ item.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');item.querySelector('.feedback').textContent='';
+})));
+document.getElementById('check').addEventListener('click',()=>{
+ let score=0;
+ items.forEach(item=>{
+  const chosen=item.querySelector('.opt.selected'), fb=item.querySelector('.feedback');
+  if(!chosen){fb.textContent='هنوز پاسخی انتخاب نکرده‌ای.';fb.style.color='var(--gold)';return;}
+  if(chosen.textContent===item.dataset.answer){score++;fb.textContent='✓ آفرین! پاسخ درست است.';fb.style.color='var(--mint)';}
+  else{fb.textContent='✕ پاسخ درست: '+item.dataset.answer;fb.style.color='var(--pink)';}
+ });
+ document.getElementById('score').textContent='نتیجه: '+score+' از 5 پاسخ صحیح';
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ items.forEach(item=>{item.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));item.querySelector('.feedback').textContent='';});
+ document.getElementById('score').textContent='';
+});
+</script>
+</body>
+</html>
